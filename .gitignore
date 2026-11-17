@@ -1,0 +1,11 @@
+# Only the website itself is published. Everything else in this folder
+# (resume, class assignments, original PDFs and source images) stays local.
+/*
+!/index.html
+!/css/
+!/js/
+!/images/
+!/.gitignore
+!/.nojekyll
+!/README.md
+.DS_Store
