@@ -1,4 +1,4 @@
-// Hero carousel: cycles through the work, click arrows or swipe, click a piece to jump to it on the page
+// Hero carousel: cycles through the work, click arrows or swipe, click a piece to open its page
 (function () {
   const reel = document.getElementById('reel');
   if (!reel) return;
@@ -52,22 +52,12 @@
     restart();
   }
 
-  // Jump to the same image further down the page and flash it
-  function jumpTo(slide) {
-    const src = slide.dataset.target;
-    const img = [...document.querySelectorAll('main img')].find((im) => im.getAttribute('src') === src && !im.closest('.reel'));
-    if (!img) { location.hash = slide.getAttribute('href'); return; }
-    img.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'center' });
-    img.classList.remove('spotlight');
-    void img.offsetWidth;
-    img.classList.add('spotlight');
-    setTimeout(() => img.classList.remove('spotlight'), 2400);
-  }
-
+  // Clicking the centered piece follows its link to that piece's page; clicking a side piece brings it to the center
   slides.forEach((s, k) => {
     s.addEventListener('click', (e) => {
+      if (k === i) return;
       e.preventDefault();
-      if (k === i) jumpTo(s); else go(k);
+      go(k);
     });
   });
   document.getElementById('reel-prev').addEventListener('click', () => go(i - 1));

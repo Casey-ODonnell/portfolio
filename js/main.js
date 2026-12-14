@@ -8,6 +8,7 @@ document.querySelectorAll('img').forEach((img) => {
 // Click a work photo to see it with its details; click a writing card to read the full piece
 (function () {
   const dlg = document.getElementById('viewer');
+  if (!dlg) return; // only work sample pages have the image viewer
   const body = document.getElementById('v-body');
   const where = document.getElementById('v-where');
   const prevB = document.getElementById('v-prev');
